@@ -23,33 +23,31 @@
 
 ## 1. Executive Summary
 
-**Salutna** adalah aplikasi manajemen keuangan pribadi lintas platform (*cross-platform*) yang dirancang untuk membantu pengguna mencatat pemasukan dan pengeluaran secara cepat (termasuk lewat **input suara**), memantau arus kas secara real-time, serta menganalisis distribusi pengeluaran berdasarkan kategori.
+**Salutna** adalah aplikasi manajemen keuangan pribadi lintas platform (_cross-platform_) yang dirancang untuk membantu pengguna mencatat pemasukan dan pengeluaran secara cepat (termasuk lewat **input suara**), memantau arus kas secara real-time, serta menganalisis distribusi pengeluaran berdasarkan kategori.
 
-Aplikasi ini dibangun dengan pendekatan **UI/UX modern (Material 3)** yang sepenuhnya **responsif**—beradaptasi mulus pada layar **Mobile**, **Tablet**, hingga **Desktop/Web**—serta menggunakan penyimpanan lokal *offline-first* sehingga seluruh fitur dapat langsung digunakan tanpa ketergantungan pada koneksi server eksternal.
+Aplikasi ini dibangun dengan pendekatan **UI/UX modern (Material 3)** yang sepenuhnya **responsif**—beradaptasi mulus pada layar **Mobile**, **Tablet**, hingga **Desktop/Web**—serta menggunakan penyimpanan lokal _offline-first_ sehingga seluruh fitur dapat langsung digunakan tanpa ketergantungan pada koneksi server eksternal.
 
 ---
 
 ## 2. Visual Preview (Screenshots)
 
-> *Tip: Ambil screenshot saat menjalankan aplikasi di Mobile & Chrome/Desktop, lalu simpan ke folder `docs/screenshots/` agar otomatis tampil di tabel di bawah ini.*
-
-| Dashboard (Mobile) | Input & Voice (Mobile) | Statistik & Grafik (Desktop/Web) |
-| :---: | :---: | :---: |
+|                     Dashboard (Mobile)                      |                      Input & Voice (Mobile)                      |                Statistik & Grafik (Desktop/Web)                |
+| :---------------------------------------------------------: | :--------------------------------------------------------------: | :------------------------------------------------------------: |
 | ![Dashboard Preview](docs/screenshots/dashboard_mobile.png) | ![Add Transaction Preview](docs/screenshots/add_transaction.png) | ![Statistics Preview](docs/screenshots/statistics_desktop.png) |
-| *Saldo bersih, rasio tabungan & transaksi terbaru* | *Input cepat nominal & pengenalan suara (`id_ID`)* | *KPI grid, grafik bulanan & donut chart kategori* |
+|     _Saldo bersih, rasio tabungan & transaksi terbaru_      |        _Input cepat nominal & pengenalan suara (`id_ID`)_        |       _KPI grid, grafik bulanan & donut chart kategori_        |
 
 ---
 
 ## 3. Project Scope & Key Features
 
-| Modul | Fitur Utama | Keterangan |
-| :--- | :--- | :--- |
-| **Autentikasi & Sesi** | Registrasi, Login, Logout, Persistensi Sesi | Validasi form, toggle visibilitas kata sandi, dan penyimpanan sesi lokal otomatis. |
-| **Dashboard (Beranda)** | Ringkasan Saldo Bersih, Pemasukan, Pengeluaran, Rasio Tabungan | Kartu saldo gradien, *quick actions*, dan daftar transaksi terbaru dengan *pull-to-refresh*. |
-| **Pencatatan Transaksi** | Input Manual & **Input Cepat via Suara** | Dukungan `speech_to_text` (`id_ID`) untuk mengekstrak nominal, jenis transaksi, dan deskripsi dari suara, serta *chip* nominal cepat. |
-| **Riwayat Transaksi** | Pencarian Real-time, Filter Jenis, Pengelompokan Bulanan | Filter `Semua` / `Pemasukan` / `Pengeluaran`, dialog **Edit** transaksi, dan konfirmasi **Hapus**. |
-| **Statistik & Analisis** | KPI Summary, Grafik Arus Kas Bulanan, Donut Chart Kategori | Visualisasi interaktif menggunakan `syncfusion_flutter_charts` dan *progress bar* proporsi kategori. |
-| **Profil Pengguna** | Ubah Nama, Ubah Foto Profil, Informasi Penyimpanan | Pemilihan gambar galeri (`image_picker`) dan pembaruan profil tersinkronisasi ke state BLoC. |
+| Modul                    | Fitur Utama                                                    | Keterangan                                                                                                                            |
+| :----------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| **Autentikasi & Sesi**   | Registrasi, Login, Logout, Persistensi Sesi                    | Validasi form, toggle visibilitas kata sandi, dan penyimpanan sesi lokal otomatis.                                                    |
+| **Dashboard (Beranda)**  | Ringkasan Saldo Bersih, Pemasukan, Pengeluaran, Rasio Tabungan | Kartu saldo gradien, _quick actions_, dan daftar transaksi terbaru dengan _pull-to-refresh_.                                          |
+| **Pencatatan Transaksi** | Input Manual & **Input Cepat via Suara**                       | Dukungan `speech_to_text` (`id_ID`) untuk mengekstrak nominal, jenis transaksi, dan deskripsi dari suara, serta _chip_ nominal cepat. |
+| **Riwayat Transaksi**    | Pencarian Real-time, Filter Jenis, Pengelompokan Bulanan       | Filter `Semua` / `Pemasukan` / `Pengeluaran`, dialog **Edit** transaksi, dan konfirmasi **Hapus**.                                    |
+| **Statistik & Analisis** | KPI Summary, Grafik Arus Kas Bulanan, Donut Chart Kategori     | Visualisasi interaktif menggunakan `syncfusion_flutter_charts` dan _progress bar_ proporsi kategori.                                  |
+| **Profil Pengguna**      | Ubah Nama, Ubah Foto Profil, Informasi Penyimpanan             | Pemilihan gambar galeri (`image_picker`) dan pembaruan profil tersinkronisasi ke state BLoC.                                          |
 
 ---
 
@@ -103,16 +101,16 @@ erDiagram
 
 Aplikasi menerapkan sistem desain terpusat pada `lib/core/theme/app_theme.dart` dan utilitas responsif pada `lib/core/utils/responsive.dart`:
 
-- **Mobile (`< 600px`):** `NavigationBar` di bagian bawah, layout vertikal satu kolom, dan header *compact*.
-- **Tablet (`600px – 1023px`):** `NavigationRail` ringkas di sisi kiri dan *split-screen* pada halaman autentikasi.
-- **Desktop / Web (`>= 1024px`):** `NavigationRail` diperluas (*extended sidebar*), dashboard 2 kolom, grafik statistik berdampingan (*side-by-side*), serta pembatasan lebar maksimum konten (`1200px`).
+- **Mobile (`< 600px`):** `NavigationBar` di bagian bawah, layout vertikal satu kolom, dan header _compact_.
+- **Tablet (`600px – 1023px`):** `NavigationRail` ringkas di sisi kiri dan _split-screen_ pada halaman autentikasi.
+- **Desktop / Web (`>= 1024px`):** `NavigationRail` diperluas (_extended sidebar_), dashboard 2 kolom, grafik statistik berdampingan (_side-by-side_), serta pembatasan lebar maksimum konten (`1200px`).
 
-| Token | Warna | Hex |
-| :--- | :--- | :--- |
+| Token       | Warna     | Hex       |
+| :---------- | :-------- | :-------- |
 | **Primary** | Deep Teal | `#0F766E` |
-| **Income** | Emerald | `#10B981` |
-| **Expense** | Rose | `#F43F5E` |
-| **Accent** | Amber | `#F59E0B` |
+| **Income**  | Emerald   | `#10B981` |
+| **Expense** | Rose      | `#F43F5E` |
+| **Accent**  | Amber     | `#F59E0B` |
 
 ---
 
@@ -153,6 +151,7 @@ lib/
    flutter analyze
    ```
 4. **Jalankan aplikasi**
+
    ```bash
    # Web (Chrome)
    flutter run -d chrome
