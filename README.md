@@ -33,7 +33,7 @@ Aplikasi ini dibangun dengan pendekatan **UI/UX modern (Material 3)** yang sepen
 
 |                     Dashboard (Mobile)                      |                      Input & Voice (Mobile)                      |                Statistik & Grafik (Desktop/Web)                |
 | :---------------------------------------------------------: | :--------------------------------------------------------------: | :------------------------------------------------------------: |
-| ![Dashboard Preview](docs/screenshots/dashboard_mobile.png) | ![Add Transaction Preview](docs/screenshots/add_transaction.png) | ![Statistics Preview](docs/screenshots/statistics_desktop.png) |
+| ![Dashboard Preview](docs/screenshots/dashboard_mobile.png) | ![Add Transaction Preview](docs/screenshots/add_transaction.png) | ![Statistics Preview](docs/screenshots/statistic_desktop.png) |
 |     _Saldo bersih, rasio tabungan & transaksi terbaru_      |        _Input cepat nominal & pengenalan suara (`id_ID`)_        |       _KPI grid, grafik bulanan & donut chart kategori_        |
 
 ---
